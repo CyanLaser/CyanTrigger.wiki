@@ -2,17 +2,18 @@ The CyanTrigger interface was designed based on the SDK2 VRC_Trigger. Although s
 
 # Differences
 ## Disabled Triggers
-In SDK2, disabled VRC_Triggers would ignore all actions. This is not the case with CyanTriggers. First, CyanTriggers cannot directly be disabled. If you want to disable a CyanTrigger, you will need to disable the UdonBehaviour instead. If you would like to ignore Events while the CyanTrigger or the object is disabled, you will need to add the “ReturnIfDisabled” Action to the top of your events. See [Guides](Guides) for more details
+In SDK2, disabled VRC_Triggers would ignore all actions. This is not the case with CyanTriggers. First, CyanTriggers cannot directly be disabled. If you want to disable a CyanTrigger, you will need to disable the UdonBehaviour instead. If you would like to ignore Events while the CyanTrigger or the object is disabled, you will need to add the “ReturnIfDisabled” Action to the top of your events. See [Guides](Guides#Disable-Check) for more details
 
 ## Buffered Actions
 In SDK2, VRC_Triggers offered a system called Buffering which allowed actions to be replayed for late joiners. While confusing, it was entirely possible to sync VRChat instances for everyone joining. CyanTriggers at this time does not support Buffering. Instead, variables should be used to handle late joiners. See the guide on [Variables](Variables) for more details.
 
 ## Spawning Objects
 While Udon does support spawning objects, these objects will not be networked. SDK2 made spawning easy, but in Udon, VRChat prefers people use Object pools instead. An object pool mechanism will be provided in VRChat’s networking update, but is not available in the live sdk. There is also a known bug with CyanTriggers in that spawning a prefab from the assets folder that contains a CyanTrigger will not work once spawned. 
+
 ## Missing from CyanTriggers
 - OnTimers
 Not currently implemented, but planned. For now, you will need to use delays, either in the CyanTrigger interface, or using UdonBehaviour.SendCustomEventDelayed.
 - OnKeyDown/Up
-There is no direct event for OnKeyDown or OnKeyUp for keyboard input. VRChat has released input events for general items like Jump or Grab actions. If you want specific keyboard input, at this time, you will need to use an Update event and check when Input.GetKeyDown inside an If action. See [Guides](Guides) for an example how to create this.
+There is no direct event for OnKeyDown or OnKeyUp for keyboard input. VRChat has released input events for general items like Jump or Grab actions. If you want specific keyboard input, at this time, you will need to use an Update event and check when Input.GetKeyDown inside an If action. See [Guides](Guides#onkeydown---onkeyup) for an example how to create this.
 - Random Action
-An easy method for randomized lists is in design, but not currently implemented. Using Udon nodes, it is possible to recreate this, just it isn’t simple yet. See [Guides](Guides) for an example how to create this.
+An easy method for randomized lists is in design, but not currently implemented. Using Udon nodes, it is possible to recreate this, just it isn’t simple yet. See [Guides](Guides#randomization) for an example how to create this.
