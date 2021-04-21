@@ -1,0 +1,63 @@
+
+# Toggle Mirror
+A common action in many worlds is a Mirror toggle. The simplest form of this is an Interact event with a toggle action.
+
+![MirrorExample](https://i.imgur.com/JKlNQWF.png)
+
+This is the simplest way to make a local only Mirror toggle. GameObject.ToggleActive is a Custom Action though. If you would like to make this using non custom actions, you can do it manually by getting the value, flipping it, and setting it back.
+
+![MirrorExampleFull](https://i.imgur.com/BE7HbJ2.png)
+
+In this example, there are 4 actions. 
+- Local bool variable. - This will be used to store the state of the GameObject to toggle
+- GameObject.Get activeSelf - This will get the current state of the GameObject and store it in the local variable
+- bool.UnaryNegation - This will flip the value of the local bool variable.
+- GameObject.SetActive - This will set the state of the GameObject to the variable. 
+
+# Get Player Name
+Getting the player’s name is something that was not possible in SDK2. It can be done easily in SDK3 in CyanTriggers. Once you have the player you want, you can get the player name by calling VRCPlayerApi.Get displayName.
+
+![PlayerNameExample](https://i.imgur.com/dRJTyQG.png)
+
+In this example, OnPlayerJoined provides the player that joined the instance. Using that, the player name can be fetched and printed to the console. This example has three actions:
+- Local string variable - This will be used to store the player’s name
+- VRCPlayerApi.Get displayName - This will take the input player object and get the display name and store it in the local variable
+- Debug.Log - This will then print the local variable to the console, which stores the player’s name.
+
+# OnKeyDown - OnKeyUp
+In SDK2, OnKeyDown and OnKeyUp were direct events. This is not the case for SDK3 and CyanTriggers. If you would like to perform actions when a key is pressed, you will need to check on update if the key was pressed on this frame.
+
+![OnKeyExample](https://i.imgur.com/k7SyQYu.png)
+
+In this example, the main points are that the event needs to be in an update loop. There are three events that should be used: Update, LateUpdate, or FixedUpdate. Inside the event itself, you need to check Input.GetKeyDown. There are other input actions you can use as well.
+
+# Disable Check
+In SDK2, Events would not execute if the GameObject was inactive or if the VRC_Trigger was inactive. This is no longer the case in Udon with CyanTriggers. If you would like to prevent an action from happening in these cases, you need to manually check and return from the Event early. To make things easier, there is a single Action that can do this for you called ReturnIfDisabled. This can be added anywhere, but to act like SDK2, it should be the first action in the event. 
+
+![ReturnIfDisabledExample](https://i.imgur.com/s4oludj.png)
+
+If you would like to understand what the ReturnIfDisabled action is doing, you can see the expanded version below:
+
+![FullDisableExample](https://i.imgur.com/DLmWNcA.png)
+
+# Synced Toggle
+With synced variables, it is easy to create a synced toggled object for your world. Synced variables paired with the OnVariableChanged event lets you easily handle when a variable has been updated on any client. 
+
+![SyncedToggleExample](https://i.imgur.com/qkujbuG.png)
+
+In this example, you can see everything needed to sync a toggle for all players, including late joiners. There are three sections to this, Variable definition, Modifying the variable, Handling variable changes.
+
+## Variable Definition
+In the example, there is only one variable defined for this CyanTrigger. This variable is called “value”. It is of type bool and it is set to sync. An important part of this is that it is set to the default state of the object. In the scene, the toggled object is already active, thus the variable should also start active. If not, the first interaction modifying it will not change for players properly. 
+
+## Modifying the Variable
+In this example, I am using the Interact event to modify the variable state. This can be any event, but Interact is easy to demonstrate. When modifying a variable, you must be the owner of the object inorder to change the value. With this in mind, the first action in the Event is Networking.SetOwner. This will make the local player the owner of the object, allowing us to change the value of the variable. The next action then modifies the variable’s value. For this example, I am flipping the bool value using bool.UnaryNegation and storing it back in the same variable.
+
+## Handling Variable Changes
+OnVariableChanged is the event you should use to handle values changing for variables. This will check when a variable’s value has changed from a local action, or from a synced variable changing. When this Event executes, you have the updated value in the variable and can use it for additional actions. In this example, I am taking another object, called “Thing”, and setting it’s active state to the value of the variable. 
+
+# PlayerTracking
+Bug CyanLaser to finish this
+
+# Randomization
+Bug CyanLaser to finish this
