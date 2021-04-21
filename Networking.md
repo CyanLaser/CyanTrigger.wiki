@@ -1,7 +1,7 @@
 There are multiple concepts used for networking in CyanTriggers and Udon itself. While this area will cover the basics, it is best to also check VRChat’s official documentation on this subject. Link to [VRChat’s networking Docs](https://docs.vrchat.com/docs/networking).
 
 # Broadcast types
-In CyanTriggers, every Event has a broadcast type. The default broadcast type is Local, which is not networked to other clients. There are two other broadcast types which are networked:
+In CyanTriggers, every Event has a [broadcast type](CyanTrigger-Interface#event-header). The default broadcast type is Local, which is not networked to other clients. There are two other broadcast types which are networked:
 - Send to All
 This broadcast type will tell everyone in the instance to execute the actions of this event. 
 - Send to Owner
