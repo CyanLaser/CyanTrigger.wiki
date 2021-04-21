@@ -28,4 +28,4 @@ CyanTriggers has a special event type called OnVariableChanged. This is a specia
 
 # Syncing
 When defining global variables, some types can be synced. A synced variable will ensure that the data is the same for all clients in the instance, including players that join later. When changing a variable, you must own the object in order for it to properly change. If you are not the owner, the value will change for you, but will reset to the owner’s value on the next network update (Deserialization). See networking for more information about networking and ownership. 
-See the Synced Toggle section in [Guides](Guides) for an example usage of synced variables.
+See the Synced Toggle section in [Guides](Guides#synced-toggle) for an example usage of synced variables.
