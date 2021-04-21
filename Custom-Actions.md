@@ -12,24 +12,15 @@ Once you have added an Action, choose a Namespace for your action. The Namespace
 
 ## Defining Action Inputs
 With an Action defined, you can also edit the Inputs into this Custom Action. The Variables list will show the inputs into this action. You can only use a variable once. The choices for variables are the Public variables in the Udon Program. Each variable has a few settings:
-- Udon Name
-This is the name of the variable in the Udon Program. Do not change the variable in the udon program as it will break this link.
-- Display Name
-This is the name that will show in the CyanTrigger interface. It can be whatever you want, but pick something descriptive.
-- Description
-Description of this variable. This will show as a tooltip over the displayname for the input in the CyanTrigger interface
-- Repeat for Multiple Objects
-This option is only available to the first input in the list. If enabled, the CyanTrigger inspector will create a list for the input. This action will then be executed for each input in this list. 
-- Hidden in Inspector
-This option is only available for constant values with a default value set. Using this you can create different preset variants of your action.
-- llows Constants
-This option will allow constant values in the CyanTrigger interface. Not every type has an editor for constants though.
-- Allow Variable Inputs
-This option will allow variables to be used as inputs into this Custom Action. 
-- Modifies Variable
-If checked, this means that the Udon Program will modify the variable. If this is checked, then any changes to the variable in the Udon Program will be copied over to the input variable provided in the interface. If the user provides a variable with an OnValueChanged callback, that will be checked after the Custom Action has fully completed. If this value is not checked and the Udon Program modifies the variable, this does nothing to the variable provided in the CyanTrigger interface.
-- Default Value
-This is the value that will be defaulted the input allows for constant values. 
+* Udon Name - This is the name of the variable in the Udon Program. Do not change the variable in the udon program as it will break this link.
+* Display Name - This is the name that will show in the CyanTrigger interface. It can be whatever you want, but pick something descriptive.
+* Description - Description of this variable. This will show as a tooltip over the displayname for the input in the CyanTrigger interface
+* Repeat for Multiple Objects - This option is only available to the first input in the list. If enabled, the CyanTrigger inspector will create a list for the input. This action will then be executed for each input in this list. 
+* Hidden in Inspector - This option is only available for constant values with a default value set. Using this you can create different preset variants of your action.
+* Allows Constants - This option will allow constant values in the CyanTrigger interface. Not every type has an editor for constants though.
+* Allow Variable Inputs - This option will allow variables to be used as inputs into this Custom Action. 
+* Modifies Variable - If checked, this means that the Udon Program will modify the variable. If this is checked, then any changes to the variable in the Udon Program will be copied over to the input variable provided in the interface. If the user provides a variable with an OnValueChanged callback, that will be checked after the Custom Action has fully completed. If this value is not checked and the Udon Program modifies the variable, this does nothing to the variable provided in the CyanTrigger interface.
+* Default Value - This is the value that will be defaulted the input allows for constant values. 
 
 ## Limitations
 The Custom Action system is still early in development. There are limitations to what kinds of programs you can create. These may change in the future.
