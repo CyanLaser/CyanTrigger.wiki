@@ -9,7 +9,7 @@ CyanTrigger is a new compiler for Udon with focus on in-scene editing. The inter
 # Useful pages
 Check the sidebar for all pages in the wiki, but here are a few important ones:
 
-* [Interface](https://github.com/CyanLaser/CyanTrigger/wiki/Interface)
+* [Interface](https://github.com/CyanLaser/CyanTrigger/wiki/CyanTrigger-Interface)
 * [Known Issues](https://github.com/CyanLaser/CyanTrigger/issues)
 * [Guides](https://github.com/CyanLaser/CyanTrigger/wiki/Guides)
 * [Coming From SDK2](https://github.com/CyanLaser/CyanTrigger/wiki/Coming-From-SDK2)
