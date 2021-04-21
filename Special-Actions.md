@@ -17,7 +17,7 @@ Condition is a special action that cannot be created directly, but is created fr
 - Else If
 - While
 
-The Condition action is a special Block action that defines a local bool variable. This local variable can be renamed in the interface. The Condition Block will execute nested actions in order with the goal of setting the local variable to True or False. At the end of the Condition Block, the value of the bool variable will be checked:
+The Condition action is a special Block action that defines a local bool variable. This local variable can be renamed in the interface. The Condition Block will execute nested actions in order with the goal of setting the local variable to True or False. You must set this local variable, otherwise it will always be false. At the end of the Condition Block, the value of the bool variable will be checked:
 - If the value is False, the ConditionBody following this Condition **will not** be executed at all.
 - If the value is True, the ConditionBody following this Condition **will** be executed.
 By default, all actions within the Condition will be executed. The actions [ConditionPassIfTrue](special-actions#ConditionPassIfTrue) and [ConditionFailIfFalse](special-actions#ConditionFailIfFalse) can be used to complete the Condition early if the answer is already determined, preventing actions after from executing.
