@@ -12,7 +12,7 @@ Example view of a set of blocks.
 Example of the same view with the top most block collapsed.
 
 # Condition
-Condition is a special action that cannot be created directly, but is created from other special actions. The Condition action is always paired with a [ConditionBody](special-action#condition) action directly after. Actions that use the Condition and ConditionBody actions:
+Condition is a special action that cannot be created directly, but is created from other special actions. The Condition action is always paired with a [ConditionBody](special-action#conditionbody) action directly after. Actions that use the Condition and ConditionBody actions:
 - If
 - Else If
 - While
@@ -20,14 +20,14 @@ Condition is a special action that cannot be created directly, but is created fr
 The Condition action is a special Block action that defines a local bool variable. This local variable can be renamed in the interface. The Condition Block will execute nested actions in order with the goal of setting the local variable to True or False. At the end of the Condition Block, the value of the bool variable will be checked:
 - If the value is False, the ConditionBody following this Condition **will not** be executed at all.
 - If the value is True, the ConditionBody following this Condition **will** be executed.
-By default, all actions within the Condition will be executed. The actions [ConditionPassIfTrue]() and [ConditionFailIfFalse]() can be used to complete the Condition early if the answer is already determined, preventing actions after from executing.
+By default, all actions within the Condition will be executed. The actions [ConditionPassIfTrue](special-action#ConditionPassIfTrue) and [ConditionFailIfFalse](special-action#ConditionFailIfFalse) can be used to complete the Condition early if the answer is already determined, preventing actions after from executing.
 
 ![ConditionExample](https://i.imgur.com/nE1a3Xp.png)
 
 Example usage of a condition. In this case, the condition variable is named “countZero”. The nested action sets the condition variable to the results of _count equalling 0. 
 
 # ConditionPassIfTrue
-ConditionPassIfTrue is a special action that must be used within a [Condition](). In programming terms, this action helps with [Condition Short Circuiting](). ConditionPassIfTrue has only one bool input value:
+ConditionPassIfTrue is a special action that must be used within a [Condition](special-action#condition). In programming terms, this action helps with [Condition Short Circuiting](https://en.wikipedia.org/wiki/Short-circuit_evaluation). ConditionPassIfTrue has only one bool input value:
 - If the value is False, nothing happens and the remaining condition actions will execute in order as expected. 
 - If the value is True, all actions in the Condition following this action will not be executed. The Condition itself will evaluate to True and the next action executed will be the ConditionBody
 ConditionPassIfTrue is helpful in constructing large conditional checks. In programming terms, it could be compared to the Conditional Or. If the first half is true, then you don’t need to check the later half as True Conditionally Or’ed with anything will still evaluate to True. 
@@ -37,7 +37,7 @@ ConditionPassIfTrue is helpful in constructing large conditional checks. In prog
 Example usage of PassIfTrue. In the example, the first action will check if the value variable is less than 0. The PassIfTrue will check the results. If it was true, then the condition is finished and it will jump directly to the condition body. If the condition was false, the int.GreaterThan action will then execute, continuing the Condition.
 
 # ConditionFailIfFalse
-ConditionFailIfFalse is a special action that must be used within a Condition](). In programming terms, this action helps with [Condition Short Circuiting](). ConditionFailIfFalse has only one bool input value:
+ConditionFailIfFalse is a special action that must be used within a [Condition](special-action#condition). In programming terms, this action helps with [Condition Short Circuiting](https://en.wikipedia.org/wiki/Short-circuit_evaluation). ConditionFailIfFalse has only one bool input value:
 - If the value is False, all actions in the Condition following this action will not be executed. The Condition itself will evaluate to False and the ConditionBody will also be skipped. The next action to execute will be the one after the ConditionBody block.
 - If the value is True, nothing happens and the remaining condition actions will execute in order as expected. 
 ConditionFailIfFalse is helpful in constructing large conditional checks. In programming terms, it could be compared to the Conditional And. If the first half is false, then you don’t need to check the later half as False Conditionally And’ed with anything will still evaluate to False. 
@@ -47,10 +47,10 @@ ConditionFailIfFalse is helpful in constructing large conditional checks. In pro
 Example usage of FailIfFalse. In the example, a GameObject is checked if it is valid and then checked if it is active. Without the FailIfFalse, when the GameObject is not valid (null), then the GameObject.Get activeSelf action will throw an error as you cannot execute it on invalid GameObjects. The FailIfFalse will break out of the condition early to ensure that the next action is not executed and does not crash the Udon Program.
 
 # ConditionBody
-The ConditionBody Action is a special action that cannot be created directly, but is created from other special actions. The ConditionBody action is always directly after a [Condition]() action. ConditionBody is a special Block action that, depending on the results of the Condition action, may or may not execute actions within its Block. See [Condition]() for more details
+The ConditionBody Action is a special action that cannot be created directly, but is created from other special actions. The ConditionBody action is always directly after a [Condition](special-action#condition) action. ConditionBody is a special Block action that, depending on the results of the Condition action, may or may not execute actions within its Block. See [Condition](special-action#condition) for more details
 
 # If
-The If action is a special action that creates [Condition]() and [ConditionBody]() actions. This is the method for gating actions within your CyanTrigger to only execute if some condition has been met. 
+The If action is a special action that creates [Condition](special-action#condition) and [ConditionBody](special-action#conditionbody) actions. This is the method for gating actions within your CyanTrigger to only execute if some condition has been met. 
 
 ![IfExample](https://i.imgur.com/HYSssEy.png)
 
@@ -64,14 +64,14 @@ The Else action is a special Block action that must be directly after an If or E
 Example using Else action. In the example, an AudioSource is checked if it is playing. If it is playing, it is stopped. If it is not playing, it is told to play.
 
 # Else If
-The Else If action is a special Block action that must be directly after an If or another Else If Action. The Else If action is a combination of both the Else action and the If action. Just with the Else action, when the Condition inside of the previous If action evaluates to False, then this If Else action will execute instead. The Else If action will create the [Condition]() and [ConditionBody]() actions just like an If action.
+The Else If action is a special Block action that must be directly after an If or another Else If Action. The Else If action is a combination of both the Else action and the If action. Just with the Else action, when the Condition inside of the previous If action evaluates to False, then this If Else action will execute instead. The Else If action will create the [Condition](special-action#condition) and [ConditionBody](special-action#conditionbody) actions just like an If action.
 
 ![ElseIfExample](https://i.imgur.com/0xeGc2E.png)
 
 Example usage of ElseIf that checks if a value is 0, 1, 2, or other. 
 
 # While (Loop)
-The While action is a special action that creates [Condition]() and ConditionBody]() actions. This is the method for looping over a Block of actions while a condition has been met. The condition will be evaluated on every iteration. 
+The While action is a special action that creates [Condition](special-action#condition) and [ConditionBody](special-action#conditionbody) actions. This is the method for looping over a Block of actions while a condition has been met. The condition will be evaluated on every iteration. 
 A while loop will try to execute in a single frame. It is important that the values change between every iteration. If not, you may have an infinite loop and freeze Unity or VRChat. If you would like to do per frame operations, use the Update event instead.
 
 ![WhileExample](https://i.imgur.com/jRqg5Jb.png)
@@ -90,14 +90,14 @@ The For action also provides an Index variable to know what iteration of the loo
 Example usage of a For action. In this example, there is an int array and the for loop is used to iterate over each element in it. 
 
 # Break
-The Break action is a special action that must be used within a Loop action’s body. Current loop actions include the [While]() action and the [For]() action. Using the Break action will stop all execution of the Loop and move to the next action after. 
+The Break action is a special action that must be used within a Loop action’s body. Current loop actions include the [While](special-action#while-(Loop)) action and the [For](special-action#For-(Loop)) action. Using the Break action will stop all execution of the Loop and move to the next action after. 
 
 ![BreakExample](https://i.imgur.com/ufKyruZ.png)
 
 Example usage of Break within a For action. The example goes through an array of integers and checks for which one is equal to the special value. If the value is found, the loop will break out of the loop and execute the rest of the actions in the Event.
 
 # Continue
-The Continue action is a special action that must be used within a Loop action’s body. Current loop actions include the [While]() action and the [For]() action. Using the Continue action will jump directly to the loop’s Condition to see if it should continue looping. 
+The Continue action is a special action that must be used within a Loop action’s body. Current loop actions include the [While](special-action#while-(Loop)) action and the [For](special-action#For-(Loop)) action. Using the Continue action will jump directly to the loop’s Condition to see if it should continue looping. 
 
 ![ContinueExample](https://i.imgur.com/714ASC4.png)
 
