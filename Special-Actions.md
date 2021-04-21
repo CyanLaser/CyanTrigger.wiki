@@ -90,14 +90,14 @@ The For action also provides an Index variable to know what iteration of the loo
 Example usage of a For action. In this example, there is an int array and the for loop is used to iterate over each element in it. 
 
 # Break
-The Break action is a special action that must be used within a Loop action’s body. Current loop actions include the [While](special-actions#while-(Loop)) action and the [For](special-actions#For-(Loop)) action. Using the Break action will stop all execution of the Loop and move to the next action after. 
+The Break action is a special action that must be used within a Loop action’s body. Current loop actions include the [While](special-actions#while-Loop) action and the [For](special-actions#For-Loop) action. Using the Break action will stop all execution of the Loop and move to the next action after. 
 
 ![BreakExample](https://i.imgur.com/ufKyruZ.png)
 
 Example usage of Break within a For action. The example goes through an array of integers and checks for which one is equal to the special value. If the value is found, the loop will break out of the loop and execute the rest of the actions in the Event.
 
 # Continue
-The Continue action is a special action that must be used within a Loop action’s body. Current loop actions include the [While](special-actions#while-(Loop)) action and the [For](special-actions#For-(Loop)) action. Using the Continue action will jump directly to the loop’s Condition to see if it should continue looping. 
+The Continue action is a special action that must be used within a Loop action’s body. Current loop actions include the [While](special-actions#while-Loop) action and the [For](special-actions#For-Loop) action. Using the Continue action will jump directly to the loop’s Condition to see if it should continue looping. 
 
 ![ContinueExample](https://i.imgur.com/714ASC4.png)
 
