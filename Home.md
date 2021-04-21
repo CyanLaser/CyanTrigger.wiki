@@ -6,6 +6,17 @@ CyanTrigger is a new compiler for Udon with focus on in-scene editing. The inter
 - Customizable with favorite lists and Custom Actions
 - Compatible with both UdonGraph and UdonSharp
 
+# Requirements
+- Unity 2018.4.20f1
+- [VRChat SDK3](https://vrchat.com/home/download)
+- The latest release of CyanTriggers ([Patreon](http://patreon.com/CyanLaser))
+
+# Getting started
+- Create a new GameObject in your scene.
+- Click add component and add a CyanTrigger script.
+- Start adding events and actions to your CyanTrigger.
+- Save your scene to compile recent changes.
+
 # Useful pages
 Check the sidebar for all pages in the wiki, but here are a few important ones:
 
