@@ -13,6 +13,12 @@ While Udon does support spawning objects, these objects will not be networked. S
 ## SendRPC
 In SDK2, a VRC_Trigger could call extra methods on other VRChat components through the SendRPC action. CyanTriggers and Udon do not need a special action to call these extra methods, but instead can call them directly. As an example, SendRPC "UseStation" would be replaced with the "VRCStation.UseStation" action. 
 
+## SetComponentActive
+In SDK2, the SetComponentActive action would find all components on an object of the specified type and enable or disable them. In CyanTriggers, the proper way to enable or disable a component is to use the "set Enabled" action for that component. As an example, if you wanted to disable a BoxCollider, you would use the BoxCollider.set Enabled action.
+
+## Toggles
+In SDK2, every operation that worked with bools had the ability to toggle the value. This does not exist in CyanTriggers. Some [Custom Actions](Custom-Actions) have been created to help with this, like GameObject.ToggleActive, but not everything has this option. The proper way to toggle an object requires 4 actions. See the [mirror toggle guide](Guides#toggle-mirror) on details for how to toggle an object. This can be extended for components by using the "get Enabled" and "set Enabled" actions for that component.
+
 ## Missing from CyanTriggers
 - OnTimers
 Not currently implemented, but planned. For now, you will need to use delays, either in the CyanTrigger interface, or using UdonBehaviour.SendCustomEventDelayed.
