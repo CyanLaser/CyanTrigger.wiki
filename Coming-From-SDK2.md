@@ -8,7 +8,10 @@ In SDK2, disabled VRC_Triggers would ignore all actions. This is not the case wi
 In SDK2, VRC_Triggers offered a system called Buffering which allowed actions to be replayed for late joiners. While confusing, it was entirely possible to sync VRChat instances for everyone joining. CyanTriggers at this time does not support Buffering. Instead, variables should be used to handle late joiners. See the guide on [Variables](Variables) for more details.
 
 ## Spawning Objects
-While Udon does support spawning objects, these objects will not be networked. SDK2 made spawning easy, but in Udon, VRChat prefers people use Object pools instead. An object pool mechanism will be provided in VRChat’s networking update, but is not available in the live sdk. There is also a known bug with CyanTriggers in that spawning a prefab from the assets folder that contains a CyanTrigger will not work once spawned. 
+While Udon does support spawning objects, these objects will not be networked. SDK2 made spawning easy, but in Udon, VRChat prefers people use Object pools instead. The [VRC_ObjectPool](https://docs.vrchat.com/docs/network-components#vrc-object-pool) component was provided as a replacement for spawning objects. There is also a known bug with CyanTriggers in that spawning a prefab from the assets folder that contains a CyanTrigger will not work once spawned. 
+
+## SendRPC
+In SDK2, a VRC_Trigger could call extra methods on other VRChat components through the SendRPC action. CyanTriggers and Udon do not need a special action to call these extra methods, but instead can call them directly. As an example, SendRPC "UseStation" would be replaced with the "VRCStation.UseStation" action. 
 
 ## Missing from CyanTriggers
 - OnTimers
