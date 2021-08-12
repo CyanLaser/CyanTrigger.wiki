@@ -7,7 +7,7 @@ CyanTrigger is a new compiler for Udon with focus on in-scene editing. The inter
 - Compatible with both UdonGraph and UdonSharp
 
 # Requirements
-- Unity 2018.4.20f1
+- Unity 2019.4.29f1
 - [VRChat SDK3](https://vrchat.com/home/download)
 - The latest release of CyanTriggers ([Patreon](http://patreon.com/CyanLaser))
 
