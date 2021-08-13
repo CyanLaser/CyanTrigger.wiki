@@ -20,9 +20,6 @@ In SDK2, the SetComponentActive action would find all components on an object of
 In SDK2, every operation that worked with bools had the ability to toggle the value. This does not exist in CyanTriggers. Some [Custom Actions](Custom-Actions) have been created to help with this, like GameObject.ToggleActive, but not everything has this option. The proper way to toggle an object requires 4 actions. See the [mirror toggle guide](Guides#toggle-mirror) on details for how to toggle an object. This can be extended for components by using the "get Enabled" and "set Enabled" actions for that component.
 
 ## Missing from CyanTriggers
-- OnTimers
-Not currently implemented, but planned. For now, you will need to use delays, either in the CyanTrigger interface, or using UdonBehaviour.SendCustomEventDelayed.
-- OnKeyDown/Up
-There is no direct event for OnKeyDown or OnKeyUp for keyboard input. VRChat has released input events for general items like Jump or Grab actions. If you want specific keyboard input, at this time, you will need to use an Update event and check when Input.GetKeyDown inside an If action. See [Guides](Guides#onkeydown---onkeyup) for an example how to create this.
-- Random Action
-An easy method for randomized lists is in design, but not currently implemented. Using Udon nodes, it is possible to recreate this, just it isn’t simple yet. See [Guides](Guides#randomization) for an example how to create this.
+- OnTimers - Not currently implemented, but planned. For now, you will need to use delays, either in the CyanTrigger interface, or using UdonBehaviour.SendCustomEventDelayed.
+- OnKeyDown/Up - There is no direct event for OnKeyDown or OnKeyUp for keyboard input. VRChat has released input events for general items like Jump or Grab actions. If you want specific keyboard input, at this time, you will need to use an Update event and check when Input.GetKeyDown inside an If action. See [Guides](Guides#onkeydown---onkeyup) for an example how to create this.
+- Random Action - An easy method for randomized lists is in design, but not currently implemented. Using Udon nodes, it is possible to recreate this, just it isn’t simple yet. See [Guides](Guides#randomization) for an example how to create this.
