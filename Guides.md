@@ -1,3 +1,6 @@
+# CyanTrigger Examples
+If you would like to see other examples on how to create different systems using CyanTriggers, be sure to check the provided example scenes. CyanTriggerExamples/Examples.unity
+You can also download the [CyanKey example world](https://www.patreon.com/posts/54609047) for implementation of a simple escape room.
 
 # Toggle Mirror
 A common action in many worlds is a Mirror toggle. The simplest form of this is an Interact event with a toggle action.
@@ -41,6 +44,12 @@ If you would like to understand what the ReturnIfDisabled action is doing, you c
 ![FullDisableExample](https://i.imgur.com/DLmWNcA.png)
 
 # Synced Toggle
+
+[<img src="https://i.imgur.com/8JkiVP7.png" width="400"/>](https://youtu.be/RLJorzZGy-U)
+
+This guide is also available as a [video tutorial](https://youtu.be/RLJorzZGy-U).
+
+## Synced Toggle
 With synced variables, it is easy to create a synced toggled object for your world. Synced variables paired with the OnVariableChanged event lets you easily handle when a variable has been updated on any client. 
 
 ![SyncedToggleExample](https://i.imgur.com/qkujbuG.png)
@@ -54,10 +63,13 @@ In the example, there is only one variable defined for this CyanTrigger. This va
 In this example, I am using the Interact event to modify the variable state. This can be any event, but Interact is easy to demonstrate. When modifying a variable, you must be the owner of the object inorder to change the value. With this in mind, the first action in the Event is Networking.SetOwner. This will make the local player the owner of the object, allowing us to change the value of the variable. The next action then modifies the variable’s value. For this example, I am flipping the bool value using bool.UnaryNegation and storing it back in the same variable.
 
 ## Handling Variable Changes
-OnVariableChanged is the event you should use to handle values changing for variables. This will check when a variable’s value has changed from a local action, or from a synced variable changing. When this Event executes, you have the updated value in the variable and can use it for additional actions. In this example, I am taking another object, called “Thing”, and setting it’s active state to the value of the variable. 
+OnVariableChanged is the event you should use to handle values changing for variables. This will check when a variable’s value has changed from a local action, or from a synced variable changing. When this Event executes, you have the updated value in the variable and can use it for additional actions. The OnVariableChanged event also provides a variable containing the old value. In this example, I am taking another object, called “Thing”, and setting it’s active state to the value of the variable. 
 
 # PlayerTracking
-Bug CyanLaser to finish this
+CyanTriggers come with some example prefabs which show how to track different parts of the player. 
+- PlayerBaseTracker - This prefab will update it's position every frame to be the location of the local player's base position. This is the value returned by VRCPlayerApi.GetPosition and VRCPlayerApi.GetRotation
+- PlayerBoneTracker - This prefab will update it's position every frame to be the location of the specified local player's bone. Use the global variable to select which bone to track.
+- PlayerTracker - This prefab will update it's position every frame to be the location of the specified local player's tracker. Use the global variable to select which item to track. There are 3 options: Head, left hand, and right hand.
 
 # Randomization
 Bug CyanLaser to finish this
