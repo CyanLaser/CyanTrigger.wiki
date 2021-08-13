@@ -72,4 +72,17 @@ CyanTriggers come with some example prefabs which show how to track different pa
 - PlayerTracker - This prefab will update it's position every frame to be the location of the specified local player's tracker. Use the global variable to select which item to track. There are 3 options: Head, left hand, and right hand.
 
 # Randomization
-Bug CyanLaser to finish this
+![Random](https://i.imgur.com/rBrtsZl.png)
+
+Randomization in CyanTriggers is currently not as easy compared to SDK2 VRC_Triggers. The are multiple steps to randomizing what actions happen. THis guide requires understanding of [Special Actions](Special-Actions).
+
+## Get Random Value
+First, you need to get a random value. In the example image, there are two actions for this. The first is creating a local float variable to store the random value. The second is using the Random.Get value action and storing it in the local variable. Random.Get value will return a number between 0 and 1.
+
+## Check Value Against Probabilities
+Once we have a random value, we need to check it for each probability per action group. This can be done with the If and ElseIf actions. The first action must be an If action. In the condition, we want to check if the random value is less than the first probability. In the example, the first probability is 0.25 or 25% chance. To check for this probability, the float.LessThan action is used. In the ConditionBody, add all the actions for this random probability. Using Custom Events and SendCustomEvent can help in organizing everything as it separates the randomization selection from the randomized actions.
+For all other randomized actions, use the ElseIf action. These will be setup the same way, but the probability will need to be the sum of all previous probabilities so far plus the new probability we want. In the example, the second randomized action group also has a probability of 0.25 or 25% chance. To check for this, the random value needs to be between 0.25 and 0.5. The first if handles when the value is less than 0.25, so this check only needs to verify the value is less than 0.5.
+For the last probability, the Else special action can be used. Since there will be no other checks after it, the remaining portion can be used as the last probability. In the example, the first two handle for all values less than 0.5, which means the last action has a probability of 0.5 or 50% chance.
+
+## Syncing the Randomization
+In order to sync the randomization, you will need to sync the results, not the overall action. This can be done by first setting the event to local. For every action you want everyone to perform, you will need to move the actions to a Custom Event, and broadcast that event. If you are dealing with data, another option is to use a synced float value, and handle checking what random action to take in the OnVariableChanged event for that float.
