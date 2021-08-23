@@ -1,0 +1,110 @@
+# SDK2 to SDK3 (Udon) project Migration
+Since CyanTrigger is similar to SDK2's VRC_Trigger, it is possible to convert SDK2 projects into SDK3. Not everything will migrate cleanly. Please consider the risks before trying to migrate a project.
+
+**This page and the migration tool are works in progress!** 
+
+# SDK2 Items That Will Be Migrated
+
+### VRC_Trigger
+- All Trigger Event types. 
+  - Some events may not be converted directly but are a combination of events and actions to achieve the same results. These will not be as easy to edit, but will have comments indicating what they were converted from.
+- Most Trigger Actions
+  - SendRPC - Depending on the target action, some SendRPC types are not supported
+  - PlayAnimation - Legacy Animations are not supported in SDK3.
+  - SpawnObject - Spawned objects in Udon cannot be synced. This will need to be manually converted to using an ObjectPool.
+- Randomized Actions
+- Broadcast gating
+  - Anyone, Owner, Master
+  - Owner is determined by the CyanTrigger's owner instead of the receivers with VRC_Trigger. 
+- Broadcast Type
+  - Local and Everyone is supported
+  - Buffering is not supported
+
+### VRC Components
+- Avatar Pedestal
+- Object Sync
+  - Position Sync only. Animation sync is not supported. 
+- Pickup
+- Pipeline manager
+- Player Mods
+  - Speed and Jump mods only
+- Portal Maker
+- Scene Descriptor
+- Scene Reset Position
+- Spatial Audio Source
+- Station (Chair)
+  - Enter/Exit triggers are not properly converted
+- UI Shape
+
+### Non VRC Items
+- Animation Events
+  - ExecuteCustomTrigger animation events will automatically be converted to SendCustomEvent
+- Standard Assets
+  - FollowTarget
+  - LookatTarget
+    - Note that due to an Udon bug, look at speed will not be accurate and will need manual adjusting.
+
+
+# SDK2 Items That Cannot Be Migrated
+Note that CyanTrigger and SDK3 does not support everything that was allowed in SDK2. See the following list of items that **CANNOT** be migrated cleanly:
+
+### VRC_Trigger
+- VRC_Trigger Buffered Actions
+  - CyanTrigger does not support SDK2's VRC_Trigger buffered actions. This means that converted worlds will not have any proper late joiner support.
+- Owner is determined by the CyanTrigger's owner instead of the receivers with VRC_Trigger. 
+- SpawnObject Action - Spawned objects in Udon cannot be synced. This will need to be manually converted to using an ObjectPool.
+
+### VRC Components
+These components have not been properly mocked in CyanTrigger yet and will not convert. This may change in the future.
+- Animation Sync
+- Audio Bank
+- Combat System
+- Custom Renderer Behaviour
+- Data Storage
+- Destructible Standard
+- Juke Box
+- Midi
+- OSC
+- Panorama
+- Player Audio Overrides
+- Scene Smooth Shift
+- Slide Show
+- Video Players
+- Legacy Components
+
+### Non VRC Items
+- Standard Assets
+  - Standard Assets are not whitelisted in SDK3. This can eventually be recreated, but are not currently supported. 
+- Legacy Animation
+  - VRChat removed the legacy "Animation" component from the SDK3 whitelist. All legacy animations will need to be converted to Animators and Animator controllers.
+- Animation Events
+  - [SDK3 introduces a Animation Event whitelist.](https://docs.vrchat.com/docs/animation-events) Animation events that do not target UdonBehaviour.SendCustomEvent will most likely be stripped out. 
+- UI Events
+  - [SDK3 introduces a UI Event whitelist.](https://docs.vrchat.com/docs/ui-events) This means most UI menus will not properly work in SDK3. 
+
+
+# Migration steps
+**Migrate your projects at your own risk! This system will permanently change your project that you cannot reverse!**
+
+- [Update project to 2019](https://docs.vrchat.com/docs/migrating-from-2018-lts-to-2019-lts) and verify **In VRChat** that everything works properly.
+  - If you have an old version of CyanEmu, delete it, and reimport the newest version. 
+    - If you have Audio spatialization warnings in your console, use the package manager and install the Oculus Desktop package.
+  - If you imported the post processing package, delete the version in the assets folder and import it through the package manager.
+- Open an empty scene by clicking File/New Scene or by pressing Control + N.
+- Close Unity.
+- **Backup Your Project!** This is the last time it is known to work and in SDK2.
+- Delete the "Assets/VRCSDK" folder .
+  - Keep the "Assets/VRChat Examples" folder, as the prefabs included here are necessary.
+- (Optional) Delete Standard Assets. They are not whitelisted in SDK3 and it is better to remove the files now to prevent confusion during testing. It may work in editor, but the scripts will not work in VRChat.
+- Open Unity.
+- In Project Settings, go to Player Settings and remove all Script Define Symbols.
+- Fix all compile errors by removing or fixing all scripts looking for SDK2 components. 
+- Import VRCSDK3 (Udon)
+- Restart Unity
+- Import [CyanTrigger](https://cyanlaser.booth.pm/items/3194594)
+- Import CyanTrigger SDK2 Migrator
+- **Backup Your Project!** If an error occurs, you would need to start over from this point before migrating again.
+- Find the menu item at "Window/CyanTrigger/Migrate SDK2 Project". When ready, and you have accepted the risks, click "Yes, Migrate Project".
+- Check the console for migration information. **There may be errors!**
+  - If you get an exception, copy it and send it to CyanLaser to help debug the process.
+- If no errors, open your world scene and verify **in VRChat** that everything works. 
