@@ -11,7 +11,7 @@ Since CyanTrigger is similar to SDK2's VRC_Trigger, it is possible to convert SD
 - Most Trigger Actions
   - SendRPC - Depending on the target action, some SendRPC types are not supported
   - PlayAnimation - Legacy Animations are not supported in SDK3.
-  - SpawnObject - Spawned objects in Udon cannot be synced. This will need to be manually converted to using an ObjectPool.
+  - SpawnObject - Spawned objects in Udon cannot be synced. If sync is needed, this will need to be manually converted to using an ObjectPool.
 - Randomized Actions
 - Broadcast gating
   - Anyone, Owner, Master
@@ -50,12 +50,12 @@ Note that CyanTrigger and SDK3 does not support everything that was allowed in S
 
 ### VRC_Trigger
 - VRC_Trigger Buffered Actions
-  - CyanTrigger does not support SDK2's VRC_Trigger buffered actions. This means that converted worlds will not have any proper late joiner support.
+  - CyanTrigger does not support SDK2's VRC_Trigger buffered actions. This means that converted worlds will not have any late joiner support.
 - Owner is determined by the CyanTrigger's owner instead of the receivers with VRC_Trigger. 
-- SpawnObject Action - Spawned objects in Udon cannot be synced. This will need to be manually converted to using an ObjectPool.
+- SpawnObject Action - Spawned objects in Udon cannot be synced. If sync is needed, this will need to be manually converted to using an ObjectPool.
 
 ### VRC Components
-These components have not been properly mocked in CyanTrigger yet and will not convert. This may change in the future.
+These components will not be convert to CyanTrigger. This may change in the future.
 - Animation Sync
 - Audio Bank
 - Combat System
@@ -74,7 +74,7 @@ These components have not been properly mocked in CyanTrigger yet and will not c
 
 ### Non VRC Items
 - Standard Assets
-  - Standard Assets are not whitelisted in SDK3. This can eventually be recreated, but are not currently supported. 
+  - Standard Assets are not whitelisted in SDK3. 
 - Legacy Animation
   - VRChat removed the legacy "Animation" component from the SDK3 whitelist. All legacy animations will need to be converted to Animators and Animator controllers.
 - Animation Events
@@ -103,6 +103,10 @@ These components have not been properly mocked in CyanTrigger yet and will not c
 - Restart Unity
 - Import [CyanTrigger](https://cyanlaser.booth.pm/items/3194594)
 - Import CyanTrigger SDK2 Migrator
+  - (Optional) Update the asset deny list to add folders that SHOULD NOT be migrated. 
+    - "CyanTriggerSDK2Migrator/Resources/SDK2MigrationDenyList.txt"
+  - (Optional) Create the asset allow list file to limit migration to only files under specified paths. Note this overrides the deny list entirely. 
+    - "CyanTriggerSDK2Migrator/Resources/SDK2MigrationAllowList.txt"
 - **Backup Your Project!** If an error occurs, you would need to start over from this point before migrating again.
 - Find the menu item at "Window/CyanTrigger/Migrate SDK2 Project". When ready, and you have accepted the risks, click "Yes, Migrate Project".
 - Check the console for migration information. **There may be errors!**
