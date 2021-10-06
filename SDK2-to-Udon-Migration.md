@@ -1,6 +1,8 @@
 # SDK2 to SDK3 (Udon) project Migration
 Since CyanTrigger is similar to SDK2's VRC_Trigger, it is possible to convert SDK2 projects into SDK3. Not everything will migrate cleanly. Please consider the risks before trying to migrate a project.
 
+Currently the Migration system is only [available on my Patreon](https://www.patreon.com/posts/57051511), but as more features are added, it will be released for free.
+
 **This page and the migration tool are works in progress!** 
 
 # SDK2 Items That Will Be Migrated
@@ -85,12 +87,15 @@ These components will not be convert to CyanTrigger. This may change in the futu
 
 # Migration steps
 
+[Video Guide](https://youtu.be/n3AuNJW2iAc)
+
 ***
 
 - **Migrate your projects at your own risk! This system will permanently change your project that you cannot reverse!**
 - **Please Follow Every Step In Order!**
 
 ***
+
 
 1. [Update the project to Unity 2019](https://docs.vrchat.com/docs/migrating-from-2018-lts-to-2019-lts) and verify **In VRChat** that everything works properly.
 1. Open an empty scene by clicking File/New Scene or by pressing Control + N.
@@ -110,7 +115,7 @@ These components will not be convert to CyanTrigger. This may change in the futu
 1. Close and Restart Unity.
 1. Resolve any remaining compile errors.
 1. Import [CyanTrigger](https://cyanlaser.booth.pm/items/3194594)
-1. Import [CyanTrigger SDK2 Migrator]()
+1. Import [CyanTrigger SDK2 Migrator (Patreon)](https://www.patreon.com/posts/57051511)
    1. (Optional) Update the asset deny list to add folders that SHOULD NOT be migrated. 
        - "Assets/CyanTriggerSDK2Migrator/Resources/SDK2MigrationDenyList.txt"
    1. (Optional) Create the asset allow list file to limit migration to only files under specified paths.
