@@ -99,7 +99,9 @@ These components will not be convert to CyanTrigger. This may change in the futu
 
 1. [Update the project to Unity 2019](https://docs.vrchat.com/docs/migrating-from-2018-lts-to-2019-lts) and verify **In VRChat** that everything works properly.
 1. Open an empty scene by clicking File/New Scene or by pressing Control + N.
-1. Open the Project Settings window to be used later.
+1. Open the Project Settings window.
+   - Go to the "Editor" tab, find "Asset Serialization" and change the "Mode" to "Force Text". Give it time to reserialize your project.
+   - Keep the Project Settings window open.
 1. Close Unity.
 1. **Backup Your Project!** This is the last time it is known to work in SDK2.
 1. Delete the "Assets/VRCSDK" folder.
