@@ -42,7 +42,7 @@ When adding a global variable, there is a section at the top listed as “Custom
 <img alt="CustomVariableSelect" src="https://imgur.com/TDZv3zx.png" width="50%" />
 
 # Creating Custom Actions
-When creating new Custom Actions, it is best to have an Udon Program already created and finalized. You can use any compiler to define the Udon Program ([CyanTrigger](CyanTrigger-Program-Asset), UdonGraph, UdonSharp), as long as you have access to the program’s asset file. When creating Custom Actions, it is recommended to not change the program much, otherwise you will need to [update the Custom Actions that use it](Custom-Action#Updating-Custom-Actions).
+When creating new Custom Actions, it is best to have an Udon Program already created and finalized. You can use any compiler to define the Udon Program ([CyanTrigger](CyanTrigger-Program-Asset), UdonGraph, UdonSharp), as long as you have access to the program’s asset file. When creating Custom Actions, it is recommended to not change the program much, otherwise you will need to [update the Custom Actions that use it](Custom-Actions#Updating-Custom-Actions).
 
 To start creating Custom Actions, right click in the Assets folder and select “Create/CyanTrigger/CyanTrigger Custom Action”. This will create the Custom Action Definition file. The definition file will have a Yellow CyanTrigger icon.
 
@@ -67,7 +67,7 @@ When adding actions, there is an option to have it auto added to the CyanTrigger
 ### Instance Type
 Custom Actions can be treated in one of two different ways: Single-Instance vs Multi-Instance. Picking between these depends on your Udon Program and if it is necessary for multiple uses of the action to use the same data or need its own separate instance per usage. 
 
-Single-Instance Custom Actions mean that when used in a CyanTrigger, all actions from this Custom Action Definition will share the same variable data. It will act as if there is only one instance of the Udon Program inside the CyanTrigger using it. Single-Instance Custom Actions are useful for actions that do not need to save data between uses ([GameObject.ToggleActive](Custom-Actions#GameObjectToggleActive)), or when the saved data should be used in all uses of the Custom Action ([Transform.Teleport](Custom-Actions#TransformTeleport)). 
+Single-Instance Custom Actions mean that when used in a CyanTrigger, all actions from this Custom Action Definition will share the same variable data. It will act as if there is only one instance of the Udon Program inside the CyanTrigger using it. Single-Instance Custom Actions are useful for actions that do not need to save data between uses ([GameObject.ToggleActive](Custom-Actions#GameObjectToggleActive)), or when the saved data should be used in all uses of the Custom Action ([Transform.Teleport](Custom-Actions#TransformRespawn)). 
 
 Multi-Instance Custom Actions, as the name implies, means you can have multiple instances of a Custom Action that each have their own data. Multi-Instance Custom Actions are treated like Custom Types. In order to use any actions defined in a CyanTrigger, you must also create a variable instance of this Custom Action and select that variable in the action. See the [Counter example](Custom-Actions#Counter) or [GameObjectSyncedToggle example](Custom-Actions#GameObjectSyncedToggle) for more details.
 
