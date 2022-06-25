@@ -12,7 +12,7 @@ Using these networked broadcast types allows for users to coordinate events with
 Every GameObject has an owner. By default, the owner of an object will be the master of the instance. For pickups, the owner will be the last person to hold the item. The only other way to change the owner of an object, is to set it in Udon or CyanTriggers using the Networking.SetOwner action. Ownership of a GameObject is only important for networking related items, such as Position sync and Synced Variables. Only the Owner of an object can update the synced position of that object. The owner is also the only player that can modify synced variables and have the value sent to all other players. 
 
 # Sync Settings
-Every UdonBehaviour has a Sync Method. The Sync Method affects how the object is treated for networking purposes. Sync Method mainly controls when variables sync data with other clients. If Sync Method None is chosen, then all networking is disabled for the UdonBehaviour. Note that disabling the GameObject or the UdonBehaviour will prevent any synced variables from syncing and it is not recommended. By default CyanTrigger will try to [auto set the sync mode](Networking#AutoSetSyncMode), but you can manually select a sync mode if needed.
+Every UdonBehaviour has a Sync Method. The Sync Method affects how the object is treated for networking purposes. Sync Method mainly controls when variables sync data with other clients. If Sync Method None is chosen, then all networking is disabled for the UdonBehaviour. Note that disabling the GameObject or the UdonBehaviour will prevent any synced variables from syncing and it is not recommended. By default CyanTrigger will try to [auto set the sync mode](Networking#Auto-Set-Sync-Mode), but you can manually select a sync mode if needed.
 
 <img alt="SyncSettingsManual" src="https://imgur.com/Ur7yG0C.png" width="50%" />
 
@@ -44,7 +44,7 @@ CyanTriggers can define synced [Global variables](Variables#global-variable). Th
 
 <img alt="ReplayOptions" src="https://imgur.com/i6J1FbM.png" width="50%" />
 
-Event Replay is a new method of syncing events for late joiners. On any event with the “Send to All” broadcast, there is an option for what happens with this event when a player joins later. While similar, [Event Replay is not the same as SDK2 Buffering](Networking#DifferencesbetweenSDK2BufferingandCyanTriggerEventReplay). While provided for you to use, Event Replay is less efficient compared to Synced Variables. It is always better to use Synced Variables instead.
+Event Replay is a new method of syncing events for late joiners. On any event with the “Send to All” broadcast, there is an option for what happens with this event when a player joins later. While similar, [Event Replay is not the same as SDK2 Buffering](Networking#Differences-between-SDK2-Buffering-and-CyanTrigger-Event-Replay). While provided for you to use, Event Replay is less efficient compared to Synced Variables. It is always better to use Synced Variables instead.
 
 ## Types of Replay
 ### None
@@ -77,6 +77,6 @@ Order Example in SDK2 VRC_Trigger
 
 <img alt="OrderExampleVRCT" src="https://imgur.com/x2v2dZt.png" width="50%" />
 
-In this example, the CyanTrigger and VRC_Trigger appear to do the same thing. On Interact, call a custom to disable an object, then call a custom to enable the object. In SDK2, the GameObject will always be enabled, as that was the last event to be called. In CyanTrigger with Replay, the GameObject will be enabled for those in the room, but will be disabled for late joiners. This is because late joiners will always replay the “Enable” event first, and then replay the “Disable” event second, leaving the object disabled. This is where the [ClearReplay action](Networking#ClearReplayAction) is used to determine exactly what happens for late joiners.
+In this example, the CyanTrigger and VRC_Trigger appear to do the same thing. On Interact, call a custom to disable an object, then call a custom to enable the object. In SDK2, the GameObject will always be enabled, as that was the last event to be called. In CyanTrigger with Replay, the GameObject will be enabled for those in the room, but will be disabled for late joiners. This is because late joiners will always replay the “Enable” event first, and then replay the “Disable” event second, leaving the object disabled. This is where the [ClearReplay action](Networking#Clear-Replay-Action) is used to determine exactly what happens for late joiners.
 ### Enabled
 For Event Replay, the object’s enabled state matters. SDK2 doesn’t care if the object or VRC Trigger is enabled. Buffered events will always execute for late joiners, even when the object is disabled at start. For Replay to work properly both the GameObject and the UdonBehaviour must be enabled at start. If either are disabled at start, then users will not act on replay data until the object is enabled. This means that if a replay event is fired before the object is enabled, users in the instance will fire the event and also replay it when the object is enabled, over-counting it.
