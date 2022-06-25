@@ -235,7 +235,7 @@ After initializing the two instances, there are two methods for individually tog
 
 
 # V0.3 Custom Actions
-This information only applies to CyanTrigger versions 0.3 and below. [If you are on version 0.4 or above, see that section.](Custom-Actions#CustomActionIndicators)
+This information only applies to CyanTrigger versions 0.3 and below. [If you are on version 0.4 or above, see that section.](Custom-Actions#Custom-Action-Indicators)
 CyanTriggers has a feature that allows for creating Custom Actions. At this time, this is still in development and some features that are missing. See the [Limitations](Custom-Actions#Limitations) and [Notes](Custom-Actions#Notes) sections for more details. Currently Custom Actions can only be made from existing Udon programs. You can use UdonGraph or UdonSharp and not CyanTriggers. All Custom Actions that come with CyanTriggers were made in UdonGraph. If you would like to study how they were made, you can find them under the “Assets/CyanTrigger/Resources/DefaultCustomActions” folder.
 
 ## Creating a Custom Action
