@@ -1,4 +1,4 @@
-CyanTrigger Program Assets are asset files that contain CyanTrigger logic. They are very similar to the component version of CyanTrigger. When a CyanTrigger Program Asset is paired with a CyanTriggerAsset component, the creation experience is very similar to just a CyanTrigger component. The two are interchangeable and can be [converted back](CyanTrigger-Program-Asset#ConvertingCyanTriggerComponenttoProgramAsset) and [forth](CyanTrigger-Program-Asset#ConvertingCyanTriggerAssettoCyanTriggerComponent). The CyanTrigger Program Asset workflow is very similar to how UdonGraph programs are handled. The program must be first created before it can be edited. Once created, it can be reused on multiple objects. CyanTrigger components normally do this for you behind the scenes.
+CyanTrigger Program Assets are asset files that contain CyanTrigger logic. They are very similar to the component version of CyanTrigger. When a CyanTrigger Program Asset is paired with a CyanTriggerAsset component, the creation experience is very similar to just a CyanTrigger component. The two are interchangeable and can be [converted back](CyanTrigger-Program-Asset#Converting-CyanTrigger-Component-to-Program-Asset) and [forth](CyanTrigger-Program-Asset#Converting-CyanTrigger-Asset-to-CyanTrigger-Component). The CyanTrigger Program Asset workflow is very similar to how UdonGraph programs are handled. The program must be first created before it can be edited. Once created, it can be reused on multiple objects. CyanTrigger components normally do this for you behind the scenes.
 
 <img src="https://imgur.com/7UgYw5P.png" alt="CyanTriggerProgramMirrorToggle" width="50%" />
 
@@ -34,12 +34,12 @@ To use a CyanTrigger Program Asset, you must set this program in an UdonBehaviou
 
 The CyanTriggerAsset component is a custom inspector for CyanTrigger Program Assets. It provides many benefits over using just the UdonBehaviour component inspector:
 * Provides specialized Variable editor
-   * Supports [hiding variable, groups, and comments](CyanTrigger-Program-Asset#globalvariableoptions)
+   * Supports [hiding variable, groups, and comments](CyanTrigger-Program-Asset#global-variable-options)
    * Works with prefabs and prefab changes
       * Adding, removing, and reordering variables in the program will keep prefab changes
    * Supports [multi editing](CyanTrigger-Program-Asset#multi-editing) if objects share the same program
 * Provides program editor just like CyanTrigger component
-   * Can [lock editing or hide program](CyanTrigger-Program-Asset#ViewEditandLockProgram) entirely
+   * Can [lock editing or hide program](CyanTrigger-Program-Asset#View-Edit-and-Lock-Program) entirely
 
 ## View, Edit, and Lock Program
 The CyanTriggerAsset component provides access to the CyanTrigger program. Viewing the program itself can be toggled on the CyanTriggerAsset. This will show the full program editor in the inspector just like what is displayed when you have the program asset selected. While the program is open and viewable, there is a warning to let you know that editing the program will edit everything that uses it. A lock button is provided to prevent editing, which will disable the program editors, but still allow viewing of all events and actions. The lock itself does not change anything about the program and is only there to help prevent making unwanted changes. The program can be locked and unlocked at any time. Program locking does not affect editing outside the CyanTriggerAsset.
@@ -81,7 +81,7 @@ Working with CyanTrigger Program Assets is very similar to working with CyanTrig
 * Can be easily shared and used in other projects. 
    * Provides a way to export to Udon Assembly so that it can be shared without dependencies on CyanTrigger scripts at all.
 * Can be used to create [Custom Actions](Custom-Actions) to make your own logic.
-* [Cannot reference Unity objects directly](CyanTrigger-Program-Asset#UnityObjectsandVariables) and must use Variables set in the scene.
+* [Cannot reference Unity objects directly](CyanTrigger-Program-Asset#Unity-Objects-and-Variables) and must use Variables set in the scene.
 * Only recompiles while editing.
    * Does not recompile on entering playmode or world upload.
 
@@ -99,7 +99,7 @@ While working, you are not locked into only using one type of CyanTrigger. Both 
 
 <img src="https://imgur.com/1mXgJK0.png" alt="CTUtilities" width="50%" />
 
-On a CyanTrigger Component, expanding the Utilities will give the option to Convert to CyanTriggerAsset and Export to CyanTrigger Program. Both options will create a new program asset in the same directory as the scene or prefab. The Convert to CyanTriggerAsset will also remove the CyanTrigger component and add a CyanTriggerAsset component with the exported program. Since Program Assets [can’t have GameObject or Component references](CyanTrigger-Program-Asset#UnityObjectsandVariables) in the program itself, it will ask how you want to convert them. There are two options on converting Unity Object references:
+On a CyanTrigger Component, expanding the Utilities will give the option to Convert to CyanTriggerAsset and Export to CyanTrigger Program. Both options will create a new program asset in the same directory as the scene or prefab. The Convert to CyanTriggerAsset will also remove the CyanTrigger component and add a CyanTriggerAsset component with the exported program. Since Program Assets [can’t have GameObject or Component references](CyanTrigger-Program-Asset#Unity-Objects-and-Variables) in the program itself, it will ask how you want to convert them. There are two options on converting Unity Object references:
 1. Find all unique references, make a variable for those, and reuse that variable every time that object is used. This option will be more readable when editing the program.
 1. Make every reference its own new global variable.
  
