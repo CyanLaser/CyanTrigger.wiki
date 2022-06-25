@@ -89,6 +89,15 @@ The For action also provides an Index variable to know what iteration of the loo
 
 Example usage of a For action. In this example, there is an int array and the for loop is used to iterate over each element in it. 
 
+# ForEach (Loop)
+The ForEach action is a special action that is similar to the While and For action in that it will loop over each element in an array of items. The ForEach action is an extension of the For action, but it handles the start, end, and step values for you. The ForEach action takes one input:
+* Array - The array to loop over all elements
+The ForEach action also provides two variable outputs while looping. These can be new variables or existing variables. The values will be updated on each iteration of the loop.
+* Index - The current index into the array
+* Value - The value at the current index in the array.
+
+<img src="https://imgur.com/TmmzRYI.png" alt="ForEachExample" width="50%" />
+
 # Break
 The Break action is a special action that must be used within a Loop action’s body. Current loop actions include the [While](special-actions#while-Loop) action and the [For](special-actions#For-Loop) action. Using the Break action will stop all execution of the Loop and move to the next action after. 
 
