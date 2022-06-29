@@ -24,7 +24,15 @@ Global variables can be used in any action in the entire CyanTrigger. These vari
 In CyanTriggers, you can use the Variable action to define a local variable of a specific type. Local variables can only be accessed within the Block they have been defined in. When defined, they will always be initialized to the value set. This means that local variables cannot be used to store data between different executions of an action. 
 
 # OnVariableChanged
-CyanTriggers has a special event type called OnVariableChanged. This is a special event that will automatically get called when the value inside a variable is changed somewhere in the CyanTrigger. This will happen immediately after the action that caused the value to change. This event will also be called for synced variables when receiving updates from other clients. If an outside Udon program changes a variable with this event callback, then that program will also need to manually call the OnVariableChanged_<VariableName> event to ensure that it executes. 
+The OnVariableChanged event is an event that will be called when a global variable’s value has changed, either through an action setting its value, a remote UdonBehaviour or CyanTrigger used SetProgramVariable on this variable, or the value changed through network sync. This action will be called immediately on change of the variable. Inside the OnVariableChanged event, you have access to the previous or old value to see what it used to be. 
+
+<img alt="OnvariableChanged" src="https://imgur.com/Ud7lLnK.png" width="50%" />
+
+Note, do not set the value of the variable within the OnVariableChanged event, as this will cause an infinite loop.
+
+If you are using OnVariableChanged to handle synced variable updates, be careful to not depend on any other synced variable’s value. Synced variables are updated in an arbitrary order. If you need to depend on multiple synced variables, then use OnDeserialization instead and manually check for if the value changed.
+
+[VRChat’s official documentation for OnVariableChange](https://docs.vrchat.com/docs/special-nodes#on-variable-changed)
 
 # Syncing
 When defining global variables, some types can be synced. A synced variable will ensure that the data is the same for all clients in the instance, including players that join later. When changing a variable, you must own the object in order for it to properly change. If you are not the owner, the value will change for you, but will reset to the owner’s value on the next network update (Deserialization). See networking for more information about networking and ownership. 
