@@ -46,6 +46,16 @@ CyanTriggers can define synced [Global variables](Variables#global-variable). Th
 
 Event Replay is a new method of syncing events for late joiners. On any event with the “Send to All” broadcast, there is an option for what happens with this event when a player joins later. While similar, [Event Replay is not the same as SDK2 Buffering](Networking#Differences-between-SDK2-Buffering-and-CyanTrigger-Event-Replay). While provided for you to use, Event Replay is less efficient compared to Synced Variables. It is always better to use Synced Variables instead.
 
+Note: Use caution when using Event Replay with events dependent on variables or other data not set in the Event itself. There may be timing issues when that data is set. Always test your worlds with multiple players and with late joiners!
+
+## Video Explanation
+
+A video explanation of Event Replay with examples is available [on YouTube](https://www.youtube.com/watch?v=7CUSFVz5NQg).
+
+<a href="https://www.youtube.com/watch?v=7CUSFVz5NQg">
+  <img alt="ReplayVideoTutorial" src="https://imgur.com/hkYdjyC.png" width="50%" />
+</a>
+
 ## Types of Replay
 ### None
 None is the same as no Replay. Nothing will be handled for late joiners and only players in the instance will get the event through the “Send to All” broadcast.
