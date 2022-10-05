@@ -23,7 +23,7 @@ When updating from a Unity Package install of CyanTrigger to the VCC compatible 
    * `Assets/CyanTrigger/CyanTriggerLicense.txt`
    * `Assets/CyanTrigger/package.json`
 
-Note that Examples and Default Custom Actions will be removed and can be found under `Assets/Samples/CyanTrigger/0.4.1/`
+Note that Examples and Default Custom Actions can be found under `Assets/Samples/CyanTrigger/0.4.1/`
 
 When using Source Control, [be sure to exclude the CyanTrigger Package](https://vcc.docs.vrchat.com/vpm/source-control#exclude)
 
@@ -164,6 +164,7 @@ CyanTrigger Settings have been moved into the Project Settings window. Along wit
    * Show Action Inputs
    * Use Color Theme
    * Editors for Dark and Light theme
+
 <br><img src="https://lh3.googleusercontent.com/PbPM1oVE1EsJjLoTNUR82hP5qyQK6LF_Rf1KlsnnLYOWh_QIdHVdgyBoPx3m0rzHXdys12HBQ_7C-uUB9ipRuSBlJ7q23kS2ImPskg-x9EHibHgaGAhv78XSF6VTryOGLy7skNo43q8VHWyT3w" alt="Settings preview" width="50%" />
 
 ## Event Warnings
