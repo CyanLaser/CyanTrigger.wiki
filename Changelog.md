@@ -23,11 +23,14 @@ When updating from a Unity Package install of CyanTrigger to the VCC compatible 
    * `Assets/CyanTrigger/CyanTriggerLicense.txt`
    * `Assets/CyanTrigger/package.json`
 
-Note that Examples and Default Custom Actions can be found under `Assets/Samples/CyanTrigger/0.4.1/`
+Note that Examples and Default Custom Actions can be found under `Assets/Samples/CyanTrigger/0.4.2/`
 
 When using Source Control, [be sure to exclude the CyanTrigger Package](https://vcc.docs.vrchat.com/vpm/source-control#exclude)
 
 # Changelog
+
+# v0.4.2
+* Fixed bug causing compile to fail if Auto Set Sync Mode was disabled
 
 # v0.4.1
 * Inspector
