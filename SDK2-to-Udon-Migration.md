@@ -1,7 +1,7 @@
 # SDK2 to SDK3 (Udon) project Migration
 Since CyanTrigger is similar to SDK2's VRC_Trigger, it is possible to convert SDK2 projects into SDK3. Not everything will migrate cleanly. Please consider the risks before trying to migrate a project.
 
-Currently the Migration system is only [available on my Patreon](https://www.patreon.com/posts/57051511).
+Currently the Migration system is only [available on my Patreon](https://www.patreon.com/posts/73525661).
 
 ***
 **All information below is based on Version 0.2 of the SDK2 Migrator** [Please check here for version v0.1](https://github.com/CyanLaser/CyanTrigger/wiki/SDK2-to-Udon-Migration/cb42e30c9bfd7928404b74136957c3d5571edee0)<br>
@@ -218,7 +218,7 @@ This guide is for version 0.2 of the migrator. [Please check here if using versi
 1. Close and Restart Unity.
 1. Resolve any remaining compile errors.
 1. Import [CyanTrigger](https://cyanlaser.booth.pm/items/3194594)
-1. Import [CyanTrigger SDK2 Migrator (Patreon)](https://www.patreon.com/posts/57051511)
+1. Import [CyanTrigger SDK2 Migrator (Patreon)](https://www.patreon.com/posts/73525661)
 1. **Backup Your Project!** If an error occurs, you will need to start over from this point before migrating again.
 1. Find the menu item at "Window/CyanTrigger/Migrate SDK2 Project". This will open the SDK2 Migrator Window
 1. In the SDK2 Migrator Window, check or uncheck the settings to use during migration.
