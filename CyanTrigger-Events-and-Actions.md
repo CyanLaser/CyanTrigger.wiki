@@ -43,7 +43,19 @@ When using SendCustomEvent to call an event with parameters, but the inspector c
 
 <img alt="ManualParameters" src="https://imgur.com/WRHlQ1J.png" width="50%" />
 
-Behind the scenes, these parameters are using UdonBehaviour.SetProgramVariable and UdonBehaviour.GetProgramVariable. Udon itself does not support parameters at this time. Parameters are only supported with CyanTrigger programs. UdonSharp parameters and return values are not supported.
+Behind the scenes, these parameters are using UdonBehaviour.SetProgramVariable and UdonBehaviour.GetProgramVariable. Udon itself does not support parameters at this time. Parameters are only supported with CyanTrigger programs. Calling into UdonSharp events with parameters and return values is not supported from CyanTrigger. It is possible for UdonSharp to call into a CyanTrigger event with parameters though.
+
+If a Custom Event is defined in CyanTrigger and it has parameters, another Udon Program (UdonGraph or UdonSharp) can call this event, but you must set the parameters manually using UdonBehaviour.SetProgramVariable. These parameters will have a special name based on the name of the Custom Event: 
+
+`_arg_<parameter name>_<event name>`
+
+For example: if a Custom Event named "MyEvent" has a parameter named "MyVar", the compiled variable name will be `_arg_MyVar_MyEvent`.
+
+Here is an example calling this from UdonSharp:
+```cs
+udon.SetProgramVariable("_arg_MyVar_MyEvent", value);
+udon.SendCustomEvent("MyEvent");
+```
 
 # OnVariableChanged Event
 The OnVariableChanged event is an event that will be called when a global variable’s value has changed, either through an action setting its value, a remote UdonBehaviour or CyanTrigger used SetProgramVariable on this variable, or the value changed through network sync. This action will be called immediately on change of the variable. Inside the OnVariableChanged event, you have access to the previous or old value to see what it used to be. 
