@@ -1,5 +1,11 @@
 # CyanTrigger
-CyanTrigger is a new compiler for Udon with focus on in-scene editing. The interface resembles the old SDK2 VRC Trigger interface, but has more functionality. CyanTrigger has full access to all of Udon and can work with UdonGraph and UdonSharp. CyanTrigger can be [downloaded from Booth.pm](https://cyanlaser.booth.pm/items/3194594).
+CyanTrigger is an Udon compiler with focus on in-scene editing. The interface resembles the old SDK2 VRC Trigger interface, but has more functionality. CyanTrigger has full access to all of Udon and can work with UdonGraph and UdonSharp.
+
+## Downloads
+CyanTrigger can be downloaded from these locations:
+- [Booth.pm](https://cyanlaser.booth.pm/items/3194594)
+- [Github releases](https://github.com/CyanLaser/CyanTrigger/releases)
+- [VCC Listing](https://cyanlaser.github.io/CyanTrigger/)
 
 ## Features
 - Easy interface for adding quick logic in your scene
@@ -7,9 +13,9 @@ CyanTrigger is a new compiler for Udon with focus on in-scene editing. The inter
 - Compatible with both UdonGraph and UdonSharp
 
 # Requirements
-- Unity 2019.4.29f1
+- [Current Unity VRChat Unity Version](https://docs.vrchat.com/docs/current-unity-version)
 - [VRChat SDK3](https://vrchat.com/home/download)
-- The [latest release of CyanTrigger](https://cyanlaser.booth.pm/items/3194594)
+- [The latest release of CyanTrigger](https://github.com/CyanLaser/CyanTrigger/releases)
 
 # Getting started
 - Create a new GameObject in your scene.
@@ -35,6 +41,5 @@ Check the sidebar for all pages in the wiki, but here are a few important ones:
 - [CyanLaser Discord](https://discord.gg/stPkhM2T6C) - Get Support for CyanTrigger and other world development
 - [CyanLaser Patreon](http://patreon.com/CyanLaser) - Support this and my other projects
 - [CyanLaser Twitter](https://twitter.com/CyanLaser) - Follow my progress on this and other VRChat projects
-- [CyanEmu](https://github.com/CyanLaser/CyanEmu) - Emulate VRChat in Unity
 - [VRChat documentation](https://docs.vrchat.com/)
 - [Unity documentation](https://docs.unity3d.com/2018.4/Documentation/ScriptReference/MonoBehaviour.html)
