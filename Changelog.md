@@ -1,5 +1,4 @@
-CyanTrigger can be downloaded on [Booth.pm](https://booth.pm/en/items/3194594) <br>
-To support the CyanTrigger project, consider [becoming a Patron](http://patreon.com/CyanLaser)
+This page is for changelogs for 0.4 versions. [Future version changelogs will be listed on the release page](https://github.com/CyanLaser/CyanTrigger/releases)
 
 # Before Updating!
 ## v0.4.x (Unity Package)
@@ -28,6 +27,8 @@ Note that Examples and Default Custom Actions can be found under `Assets/Samples
 When using Source Control, [be sure to exclude the CyanTrigger Package](https://vcc.docs.vrchat.com/vpm/source-control#exclude)
 
 # Changelog
+
+* [Future version changelogs will be listed on the release page](https://github.com/CyanLaser/CyanTrigger/releases)
 
 # v0.4.2
 * Fixed bug causing compile to fail if Auto Set Sync Mode was disabled
